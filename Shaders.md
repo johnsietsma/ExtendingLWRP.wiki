@@ -1,6 +1,6 @@
 # Shaders
 
-You should just use the [Shader Graph](https://unity3d.com/shader-graph) if you can. But if you're porting existing shaders then this may help.
+You should just use the [Shader Graph](https://unity3d.com/shader-graph) if you can. But if you're porting an existing shader or the Shader Graph doesn't support what you'd like to do then this may help.
 
 ## Shader Differences
 Although the same shading language is used by both, there are some key differences in how to write shaders for the LWRP and the default renderer.
