@@ -64,11 +64,13 @@ and
 half4 color = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, uv);
 color += SAMPLE_TEXTURE2D(_SecondTex, sampler_MainTex, uv);
 ```
+### Fog
+
+### Lighting
 
 ### Stylistic differences
 
 ### Handling Different Render Pipelines
 Minimal cross-pipeline shader.
 
-### Lighting
 
