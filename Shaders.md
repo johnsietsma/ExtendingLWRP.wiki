@@ -30,10 +30,42 @@ Most commonly shaders had `#include "UnityCG.cginc"`. But extra or different sha
 
 The SRP has a core library and a library for the LWRP and HDRP.
 
-For LWRP, most shaders use `#include "Packages/com.unity.render-pipelines.lightweight/ShaderLibrary/Core.hlsl"`.
+For LWRP, most shaders use `#include "Packages/com.unity.render-pipelines.lightweight/ShaderLibrary/Core.hlsl"`. It also includes the Core.hlsl from the core shader library.
 
-### Macros
+### Key Shader Library Differences
+Although most of the shaders written for both the default and SRP renderers use CG/HLSL, they make heavy use of shader library macros, defines and functions. So a new shader library means there is a few key differences to look out for.
 
+#### Samplers and SamplerStates
+You can still write `sampler2D _MainTex;` and `tex2D(_MainTex, uv)`. But Unity has supported [separate samplers and sampler states](https://docs.unity3d.com/Manual/SL-SamplerStates.html) for awhile now.
+
+Separate sampler states are only available in some graphics APIs. The default inbuilt shader library has macros for declaring samplers and sampling from them, while still supporting those older graphics APIs
+
+The naming of those has changed in the Core/LWRP library.
+
+For the default renderer, to share a sampler you would write:
+```
+UNITY_DECLARE_TEX2D(_MainTex);
+UNITY_DECLARE_TEX2D_NOSAMPLER(_SecondTex);
+```
+and
+```
+half4 color = UNITY_SAMPLE_TEX2D(_MainTex, uv);
+color += UNITY_SAMPLE_TEX2D_SAMPLER(_SecondTex, _MainTex, uv);
+```
+
+In the LWRP you would write:
+```
+TEXTURE2D(_MainTex); 
+TEXTURE2D(_SecondTex);
+SAMPLER(sampler_MainTex);
+```
+and
+```
+half4 color = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, uv);
+color += SAMPLE_TEXTURE2D(_SecondTex, sampler_MainTex, uv);
+```
+
+### Stylistic differences
 
 ### Handling Different Render Pipelines
 Minimal cross-pipeline shader.
