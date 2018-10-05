@@ -11,4 +11,8 @@ Core.hlsl vs UnityCG.hlsl
 ### Macros
 
 
+### Handling Different Render Pipelines
+Minimal cross-pipeline shader.
+
 ### Lighting
+
