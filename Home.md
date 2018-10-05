@@ -4,5 +4,7 @@ To get a great overview of SRP and LWRP have a look at this [SRP 101](https://ar
 
 A lot of the techniques I show here could probably be used on the HDRP as well, I just haven't investigated or tested them out.
 
+
 [Extending the Default Renderer](ExtendingTheDefaultRenderer)
+
 [Extending the LWRP](ExtendingTheLWRP)
