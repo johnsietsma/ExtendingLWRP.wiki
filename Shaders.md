@@ -23,7 +23,7 @@ Use this pragma to force it on: `#pragma prefer_hlslcc gles`
 
 DirectX 9 is not supported, use this pragma to exclude it: `#pragma exclude_renderers d3d11_9x`
 
-## Shader Language
+### Shader Language
 Nothing has changed here, except you should use `HLSLPROGRAM`/`ENDHLSL` instead of `CGPROGRAM`/`ENDCG`. The CG version automagically adds `#include "HLSLSupport.cginc;` to your shader. You can still use the default shader library, but it's probably best not to include files from it by default.
 
 ### Shader Libraries
@@ -84,7 +84,7 @@ and
 half4 color = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, uv);
 color += SAMPLE_TEXTURE2D(_SecondTex, sampler_MainTex, uv);
 ```
-### Fog
+#### Fog
 These comments from UnityCG.cginc show the default fog support:
 ```
 //  multi_compile_fog Will compile fog variants.
@@ -105,7 +105,7 @@ float3 uvMain: TEXCOORD1; // xy: uv0, z: fogCoord
 col.xyz = MixFog(col.xyz, input.uvMain.z);
 ```
 
-### Lighting
+#### Lighting
 Porting lit shaders is significantly more difficult. The default renderer has[Surface Shaders](https://docs.unity3d.com/Manual/SL-SurfaceShaders.html), which automatically apply lighting. But the SRP doesn't support them.
 
 A full guide to lighting is beyond the scope of this document. 
@@ -117,9 +117,10 @@ Lighting.hlsl includes functions and macros for:
 
 LitForwardPass.hlsl is a good place to start to see sample usage of these function.
 
-### Stylistic differences
+#### Stylistic differences
+The default shader library uses `appdata_base` and variants and `v2f`. The LWRP tends to use `Attributes` and `Varyings`.
 
-### Handling Different Render Pipelines
+## Handling Different Render Pipelines
 Minimal cross-pipeline shader.
 
 
