@@ -2,7 +2,7 @@
 
 *DISCLAIMER*: This is not official documentation. This is a feature in preview, this documentation may get out of date quickly!
 
-You should just use the [Shader Graph](https://unity3d.com/shader-graph) or standard shaders if you can. The LWRP supports basic unlit default shaders, try it before you port. But if you're porting a complex existing shader or the Shader Graph doesn't support what you'd like to do then this may help.
+You should just use the [Shader Graph](https://unity3d.com/shader-graph) or standard shaders if you can. The LWRP supports basic legacy unlit shaders, try it before you port. But if you're porting a complex existing shader or the Shader Graph doesn't support what you'd like to do then this may help.
 
 I'm concentrating on the LWPR, but most of this should apply to the HDRP.
 
