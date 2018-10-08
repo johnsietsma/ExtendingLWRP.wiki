@@ -49,7 +49,10 @@ So vertex transforms will now look something like this.
 VertexPositionInputs vertexInput = GetVertexPositionInputs(input.positionOS.xyz);
 output.vertex = vertexInput.positionCS;
 ```
+#### UV Transforms
+The vertex shader may pass the uv coordinates straight through to the fragment shader stage. The default shader library has a macro `TRANSFORM_TEX` which handles the texture tiling and offset uv transformation.
 
+The Core shader library has the same macro in Macros.hlsl. The source comments indicate it is legacy, but all the shaders still use it. So continue to use it!
 
 #### Samplers and SamplerStates
 You can still write `sampler2D _MainTex;` and `tex2D(_MainTex, uv)`. But Unity has supported [separate samplers and sampler states](https://docs.unity3d.com/Manual/SL-SamplerStates.html) for awhile now.
