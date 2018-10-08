@@ -106,16 +106,16 @@ col.xyz = MixFog(col.xyz, input.uvMain.z);
 ```
 
 #### Lighting
-Porting lit shaders is significantly more difficult. The default renderer has[Surface Shaders](https://docs.unity3d.com/Manual/SL-SurfaceShaders.html), which automatically apply lighting. But the SRP doesn't support them.
+Porting lit shaders is significantly more difficult. The default renderer has [Surface Shaders](https://docs.unity3d.com/Manual/SL-SurfaceShaders.html), which automatically apply lighting. But the SRP doesn't support them.
 
 A full guide to lighting is beyond the scope of this document. 
 
 Lighting.hlsl includes functions and macros for:
 * BRDF: `DirectBDRF`
-* GI: `SampleSH`, 'SampleLightmap', `SAMPLE_GI`, `GlobalIllumination`
+* GI: `SampleSH`, `SampleLightmap`, `SAMPLE_GI`, `GlobalIllumination`
 * Direct light: `LightingPhysicallyBased`, `VertexLighting`
 
-LitForwardPass.hlsl is a good place to start to see sample usage of these function.
+LitForwardPass.hlsl is a good place to find sample usages of these function.
 
 #### Stylistic differences
 The default shader library uses `appdata_base` and variants and `v2f`. The LWRP tends to use `Attributes` and `Varyings`.
