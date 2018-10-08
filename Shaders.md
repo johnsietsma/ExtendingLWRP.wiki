@@ -1,8 +1,8 @@
-# Upgrading to LWRP Shaders
+# LWRP Shaders
 
 *DISCLAIMER*: This is not official documentation. This is a feature in preview, this documentation may get out of date quickly!
 
-You should just use the [Shader Graph](https://unity3d.com/shader-graph) or standard shaders if you can. But if you're porting an existing shader or the Shader Graph doesn't support what you'd like to do then this may help.
+You should just use the [Shader Graph](https://unity3d.com/shader-graph) or standard shaders if you can. The LWRP supports basic unlit default shaders, try it before you port. But if you're porting a complex existing shader or the Shader Graph doesn't support what you'd like to do then this may help.
 
 I'm concentrating on the LWPR, but most of this should apply to the HDRP.
 
@@ -15,6 +15,8 @@ ShaderLab has [SubShader](https://docs.unity3d.com/Manual/SL-SubShaderTags.html)
 SRP adds a `RenderPipeline` tag. For the LWRP this must be `"RenderPipeline" = "LightweightPipeline"`. This allows support for different pipelines within the same shader.
 
 `LightMode` now has a `LightweightForward`, `SRPDefaultUnlit`, `ShadowCaster` and `DepthOnly` modes for the LWRP. Although it is possible to register new light modes in a custom render pass. See `ScriptableRenderPass.cs` for details.
+
+If no "RenderPipeline" tag and "LightMode" is specified, the LWRP will still render it. This allows existing simple unlit shaders to work out of the box.
 
 ### Pragmas
 Unity has a number of different shader compilers and cross-compilers. SRP requires the [HLSLcc](https://github.com/Unity-Technologies/HLSLcc). On platforms that that use the OpenGL ES graphics API (for example Android), HLSLcc is not used by default.
@@ -120,7 +122,5 @@ LitForwardPass.hlsl is a good place to find sample usages of these function.
 #### Stylistic differences
 The default shader library uses `appdata_base` and variants and `v2f`. The LWRP tends to use `Attributes` and `Varyings`.
 
-## Handling Different Render Pipelines
-Minimal cross-pipeline shader.
 
 
