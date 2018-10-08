@@ -1,6 +1,8 @@
-# Shaders
+# Upgrading Shaders
 
-You should just use the [Shader Graph](https://unity3d.com/shader-graph) if you can. But if you're porting an existing shader or the Shader Graph doesn't support what you'd like to do then this may help.
+*DISCLAIMER*: This is a feature in preview, this documentation may get out of date quickly!
+
+You should just use the [Shader Graph](https://unity3d.com/shader-graph) or standard shaders if you can. But if you're porting an existing shader or the Shader Graph doesn't support what you'd like to do then this may help.
 
 ## Shader Differences
 Although the same shading language is used by both, there are some key differences in how to write shaders for the LWRP and the default renderer.
@@ -34,6 +36,20 @@ For LWRP, most shaders use `#include "Packages/com.unity.render-pipelines.lightw
 
 ### Key Shader Library Differences
 Although most of the shaders written for both the default and SRP renderers use CG/HLSL, they make heavy use of shader library macros, defines and functions. So a new shader library means there is a few key differences to look out for.
+
+#### Space Transforms
+The vertex shader transforms vertex positions from object space into clip space. This is done by multiplying the vertex by the world, view and projection matrices.
+
+Shaders can multiply matrices directly, but most existing shaders call `UnityObjectToClipPos(pos)` to do that transformation.
+
+In the LWRP the equivalent is `TransformWorldToHClip(pos)`. However, there is also function `GetVertexPositionInputs` which will return the world, view and clip space positions. If you don't use them they get compiled out, but if you need them they're available to you.
+
+So vertex transforms will now look something like this.
+```
+VertexPositionInputs vertexInput = GetVertexPositionInputs(input.positionOS.xyz);
+output.vertex = vertexInput.positionCS;
+```
+
 
 #### Samplers and SamplerStates
 You can still write `sampler2D _MainTex;` and `tex2D(_MainTex, uv)`. But Unity has supported [separate samplers and sampler states](https://docs.unity3d.com/Manual/SL-SamplerStates.html) for awhile now.
