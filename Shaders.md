@@ -1,8 +1,10 @@
-# Upgrading Shaders
+# Upgrading to LWRP Shaders
 
-*DISCLAIMER*: This is a feature in preview, this documentation may get out of date quickly!
+*DISCLAIMER*: This is not official documentation. This is a feature in preview, this documentation may get out of date quickly!
 
 You should just use the [Shader Graph](https://unity3d.com/shader-graph) or standard shaders if you can. But if you're porting an existing shader or the Shader Graph doesn't support what you'd like to do then this may help.
+
+I'm concentrating on the LWPR, but most of this should apply to the HDRP.
 
 ## Shader Differences
 Although the same shading language is used by both, there are some key differences in how to write shaders for the LWRP and the default renderer.
@@ -22,8 +24,7 @@ Use this pragma to force it on: `#pragma prefer_hlslcc gles`
 DirectX 9 is not supported, use this pragma to exclude it: `#pragma exclude_renderers d3d11_9x`
 
 ## Shader Language
-Nothing has changed here, except you should use `HLSLPROGRAM`/`ENDHLSL` instead of `CGPROGRAM`/`ENDCG`. The CG version automagically adds `#include "HLSLSupport.cginc;` to your shader. LWRP has a different shader library, so it wont find that file.
-
+Nothing has changed here, except you should use `HLSLPROGRAM`/`ENDHLSL` instead of `CGPROGRAM`/`ENDCG`. The CG version automagically adds `#include "HLSLSupport.cginc;` to your shader. You can still use the default shader library, but it's probably best not to include files from it by default.
 
 ### Shader Libraries
 The default renderer includes a built-in [downloadable](https://unity3d.com/get-unity/download/archive) shader library. It has a bunch of useful macros and functions for lighting, tessellation, color space conversion, position transformation, etc. It also has a library of shaders that can be used or copied and modified. 
@@ -84,6 +85,25 @@ half4 color = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, uv);
 color += SAMPLE_TEXTURE2D(_SecondTex, sampler_MainTex, uv);
 ```
 ### Fog
+These comments from UnityCG.cginc show the default fog support:
+```
+//  multi_compile_fog Will compile fog variants.
+//  UNITY_FOG_COORDS(texcoordindex) Declares the fog data interpolator.
+//  UNITY_TRANSFER_FOG(outputStruct,clipspacePos) Outputs fog data from the vertex shader.
+//  UNITY_APPLY_FOG(fogData,col) Applies fog to color "col". Automatically applies black fog when in forward-additive pass.
+//  Can also use UNITY_APPLY_FOG_COLOR to supply your own fog color.
+```
+Note that you can still import UnityCG.cginc and use these macros. But the LWRP shaders support fog the following way:
+```
+// In the Varyings struct, add an extra float to store the fog value
+float3 uvMain: TEXCOORD1; // xy: uv0, z: fogCoord
+
+// The vertex function compute how much fog
+`output.uvMain.z = ComputeFogFactor(vertexInput.positionCS.z);`
+
+// In the frag shader, mix in the fog value
+col.xyz = MixFog(col.xyz, input.uvMain.z);
+```
 
 ### Lighting
 
