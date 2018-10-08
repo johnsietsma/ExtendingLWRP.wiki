@@ -19,7 +19,7 @@ SRP adds a `RenderPipeline` tag. For the LWRP this must be `"RenderPipeline" = "
 If no "RenderPipeline" tag and "LightMode" is specified, the LWRP will still render it. This allows existing simple unlit shaders to work out of the box.
 
 ### Pragmas
-Unity has a number of different shader compilers and cross-compilers. SRP requires the [HLSLcc](https://github.com/Unity-Technologies/HLSLcc). On platforms that that use the OpenGL ES graphics API (for example Android), HLSLcc is not used by default.
+Unity has a number of different shader compilers and cross-compilers. SRP requires the [HLSLcc](https://github.com/Unity-Technologies/HLSLcc). On platforms that use the OpenGL ES graphics API (for example Android), HLSLcc is not used by default.
 
 Use this pragma to force it on: `#pragma prefer_hlslcc gles`
 
