@@ -4,7 +4,7 @@
 
 You should just use the [Shader Graph](https://unity3d.com/shader-graph) or standard shaders if you can. The LWRP supports basic legacy unlit shaders, try it before you port. But if you're porting a complex existing shader or the Shader Graph doesn't support what you'd like to do, then this may help. But you should probably use the Shader Graph!
 
-I'm concentrating on the LWPR, but most of this should apply to the HDRP.
+There is a really great, well commented [physically based example shader](https://gist.github.com/phi-lira/987857a10f0a141a82843827a6bd6865) from [Felipe Lira](https://github.com/phi-lira) that is a good base for your own shader.
 
 ## Shader Differences
 Although the same shading language is used by both, there are some key differences in how to write shaders for the LWRP and the default renderer.
