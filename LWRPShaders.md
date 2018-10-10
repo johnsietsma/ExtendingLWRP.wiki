@@ -35,6 +35,22 @@ The SRP has a core library and a library for the LWRP and HDRP.
 
 For LWRP, most shaders use `#include "Packages/com.unity.render-pipelines.lightweight/ShaderLibrary/Core.hlsl"`. It also includes the Core.hlsl from the core shader library.
 
+### Constant Buffers and UnityPerMaterial
+[Constant Buffers](https://docs.microsoft.com/en-us/windows/desktop/direct3d11/overviews-direct3d-11-resources-buffers-intro) are used to store data that rarely changes on the GPU. They can be used in Unity to store shader variables. There are the `CBUFFER_START` and `CBUFFER_END` [pre-defined macros](https://docs.unity3d.com/Manual/SL-BuiltinMacros.html) that enabled constant buffers on platforms that support it.
+
+The LWRP is aware of two constant buffers called `UnityPerObject` and `UnityPerMaterial`. It will bind these buffers once so they can be used across drawcalls. These means that the renderer doesn't have to rebind constant buffers or call setpass on materials. The default renderer batches on materials, but with shaders that use the same constant buffer, without other shader properties, the LWRP can batch different materials that share the same constant buffer.
+
+To take advantage of this extra batching, your shader should use the `UnityPerMaterial` constant buffer for shader properties, rather then shader variables. This is defined in various includes like *LitInput.hlsl*. Or you can define it yourself in your shader like this:
+```
+CBUFFER_START(UnityPerMaterial)
+float4 _MainTex_ST;
+half4 _Color;
+half _Cutoff;
+half _Glossiness;
+half _Metallic;
+CBUFFER_END
+```
+
 ### Key Shader Library Differences
 Although most of the shaders written for both the default and SRP renderers use CG/HLSL, they make heavy use of shader library macros, defines and functions. So a new shader library means there is a few key differences to look out for.
 
