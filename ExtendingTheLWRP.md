@@ -1,3 +1,3 @@
-[LWRP Shaders](LWRPShaders)
+[LWRP Shaders](Shaders)
 
 [Scriptable Render Pass](ScriptableRenderPass)
