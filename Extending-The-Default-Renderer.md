@@ -1,4 +1,3 @@
-# Extending the Default Renderer
 Although the existing renderer is a bit of black box, there are a number of ways to change or extend it. Some of these techniques are still useful in LWRP, so let's have a look at them.
 
 ## Extra Cameras
