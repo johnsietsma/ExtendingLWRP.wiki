@@ -7,6 +7,6 @@ Please read the [official wiki](https://github.com/Unity-Technologies/Scriptable
 A lot of the techniques I show here could probably be used on the HDRP as well, I just haven't investigated or tested them out.
 
 
-[Extending the Default Renderer](ExtendingTheDefaultRenderer)
+[Extending the Default Renderer](Extending The Default Renderer)
 
-[Extending the LWRP](ExtendingTheLWRP)
+[Extending the LWRP](Extending The LWRP)
