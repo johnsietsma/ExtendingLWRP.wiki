@@ -52,6 +52,13 @@ So vertex transforms will now look something like this.
 VertexPositionInputs vertexInput = GetVertexPositionInputs(input.positionOS.xyz);
 output.vertex = vertexInput.positionCS;
 ```
+
+There is also a similar concept for normals, tangents and bitangents.
+```
+VertexNormalInputs normalInput = GetVertexNormalInputs(input.normal
+output.normal = normalInput.normalWS;
+```
+
 #### UV Transforms
 The vertex shader may pass the uv coordinates straight through to the fragment shader stage. The default shader library has a macro `TRANSFORM_TEX` which handles the texture tiling and offset uv transformation.
 
