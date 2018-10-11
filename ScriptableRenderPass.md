@@ -10,14 +10,32 @@ A render pass in the LWRP quite a broad, but ultimately it will render something
 # Creating a Custom Render Pass
 All passes, including custom passes, are classes derived from [`ScriptableRenderPass`](https://docs.unity3d.com/Packages/com.unity.render-pipelines.lightweight@2.0/api/UnityEngine.Experimental.Rendering.LightweightPipeline.ScriptableRenderPass.html).
 
+Because all the in-built passes are also `ScriptableRenderPass` derived classes, you can have a look at the code to see some examples of how they work.
 
+The only function you must implement is `void Execute(ref ScriptableRenderContext context, ref CullResults cullResults, ref RenderingData renderingData)`;
 
-Render call will then set samplers, bind buffers, , issue draw calls.
+# Adding a Custom Render Pass
+Once you've derived your class, you need to tell the LWRP when you'd like that pass to execute.
 
-Example
+The LWRP looks for components attached to a camera that implement an interface. It will then call
+```
+ScriptableRenderPass GetPassToEnqueue(
+            RenderTextureDescriptor baseDescriptor,
+            RenderTargetHandle colorAttachmentHandle,
+            RenderTargetHandle depthAttachmentHandle);
+```
 
-# Custom Passes
-We want them at different points in the pipeline, eg after opaque and before transparent.
+You return an instance of the custom pass, the the LWRP will queue it and execute it at the correct stage of the render pipeline.
+
+# Render Pass Interfaces
+Here is the stages where custom render passes can be scheduled:
+* IAfterDepthPrePass
+* IAfterOpaquePass
+* IAfterOpaquePostProcess
+* IAfterRender
+* IAfterSkyboxPass
+* IAfterTransparentPass
+
 
 
 
