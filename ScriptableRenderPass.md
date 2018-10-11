@@ -36,7 +36,5 @@ Here is the stages where custom render passes can be scheduled:
 * IAfterSkyboxPass
 * IAfterTransparentPass
 
-
-
-
-[Command Buffers](https://docs.unity3d.com/Manual/GraphicsCommandBuffers.html) can be used to 
+# Examples
+Please see the [ExtendingLWRP github repo](https://github.com/johnsietsma/ExtendingLWRP) for examples of custom render passes.
