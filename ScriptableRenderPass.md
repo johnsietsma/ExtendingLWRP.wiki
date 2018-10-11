@@ -25,7 +25,7 @@ ScriptableRenderPass GetPassToEnqueue(
             RenderTargetHandle depthAttachmentHandle);
 ```
 
-You return an instance of the custom pass, the the LWRP will queue it and execute it at the correct stage of the render pipeline.
+You return an instance of the custom pass, the LWRP will queue it and execute it at the correct stage of the render pipeline.
 
 # Render Pass Interfaces
 Here is the stages where custom render passes can be scheduled:
