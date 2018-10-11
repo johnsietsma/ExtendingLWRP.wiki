@@ -5,8 +5,12 @@
 The see overview of [LWRP Rendering](LWRPRenderingOverview)
 
 # What is a Render Pass?
-Renders the scene once. This can involve changing the global render state, such as blend modes or setting a render target.
-Filtering
+A render pass in the LWRP quite a broad, but ultimately it will render something to a render target. Along the way it may also filter objects to be rendered, select shader passes to use, create and set render texture targets, set shader properties, change render settings and more.
+
+# Creating a Custom Render Pass
+All passes, including custom passes, are classes derived from [`ScriptableRenderPass`](https://docs.unity3d.com/Packages/com.unity.render-pipelines.lightweight@2.0/api/UnityEngine.Experimental.Rendering.LightweightPipeline.ScriptableRenderPass.html).
+
+
 
 Render call will then set samplers, bind buffers, , issue draw calls.
 
@@ -17,3 +21,4 @@ We want them at different points in the pipeline, eg after opaque and before tra
 
 
 
+[Command Buffers](https://docs.unity3d.com/Manual/GraphicsCommandBuffers.html) can be used to 
