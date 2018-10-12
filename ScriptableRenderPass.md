@@ -5,7 +5,9 @@
 The see overview of [LWRP Rendering](LWRPRenderingOverview)
 
 # What is a Render Pass?
-A render pass in the LWRP quite a broad, but ultimately it will render something to a render target. Along the way it may also filter objects to be rendered, select shader passes to use, create and set render texture targets, set shader properties, change render settings and more.
+A concept of a render pass in the LWRP quite a broad, but ultimately it will render something to a render target. Along the way it may also filter objects to be rendered, select shader passes to use, create and set render texture targets, set shader properties, change render settings and more.
+
+There is also [RenderPass](https://docs.unity3d.com/ScriptReference/Experimental.Rendering.RenderPass.html) class which can be used in a custom render pass. It sets a render target and attachments and allow you to execute [SubPasses](https://docs.unity3d.com/ScriptReference/Experimental.Rendering.RenderPass.SubPass.html) that can share attachments with the pass they are part of.
 
 # Creating a Custom Render Pass
 All passes, including custom passes, are classes derived from [`ScriptableRenderPass`](https://docs.unity3d.com/Packages/com.unity.render-pipelines.lightweight@2.0/api/UnityEngine.Experimental.Rendering.LightweightPipeline.ScriptableRenderPass.html).
